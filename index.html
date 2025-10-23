@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Report Generator</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #89f7fe, #66a6ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+    }
+    h2 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    input:focus {
+        border-color: #66a6ff;
+        box-shadow: 0 0 8px rgba(102,166,255,0.5);
+    }
+    .error {
+        border-color: #ff4d4d !important;
+        box-shadow: 0 0 8px rgba(255,77,77,0.5);
+    }
+    button {
+        margin-top: 15px;
+        background: #66a6ff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    button:hover {
+        background: #5591f5;
+    }
+    .report {
+        margin-top: 20px;
+        background: #f9f9f9;
+        border-radius: 10px;
+        padding: 15px;
+        display: none;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .report h3 {
+        color: #333;
+    }
+    .grade {
+        font-weight: bold;
+        color: #007bff;
+    }
+    .error-message {
+        color: #ff3333;
+        font-size: 14px;
+        margin-top: -4px;
+        margin-bottom: 5px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎓 Student Report Form</h2>
+    <input type="text" id="name" placeholder="Enter Name" required>
+    <input type="number" id="age" placeholder="Enter Age" required>
+
+    <input type="email" id="email" placeholder="Enter Email" required>
+    <div id="emailError" class="error-message"> Please enter a valid email address.</div>
+
+    <input type="number" id="marks" placeholder="Enter Marks (0-100)" required>
+    <div id="marksError" class="error-message"> Marks must be between 0 and 100.</div>
+
+    <button onclick="generateReport()">Submit </button>
+
+    <div class="report" id="report">
+        <h3> Student Report</h3>
+        <p><strong>Name:</strong> <span id="rName"></span></p>
+        <p><strong>Age:</strong> <span id="rAge"></span></p>
+        <p><strong>Email:</strong> <span id="rEmail"></span></p>
+        <p><strong>Marks:</strong> <span id="rMarks"></span></p>
+        <p><strong>Grade:</strong> <span id="rGrade" class="grade"></span></p>
+        <p><strong>Status:</strong> <span id="rStatus"></span></p>
+    </div>
+</div>
+
+<script>
+function generateReport() {
+    // Get input values
+    const name = document.getElementById("name");
+    const age = document.getElementById("age");
+    const email = document.getElementById("email");
+    const marks = document.getElementById("marks");
+
+    const emailError = document.getElementById("emailError");
+    const marksError = document.getElementById("marksError");
+
+    let valid = true;
+
+    // Reset errors
+    email.classList.remove("error");
+    marks.classList.remove("error");
+    emailError.style.display = "none";
+    marksError.style.display = "none";
+
+    // Empty field check
+    if (!name.value.trim() || !age.value.trim() || !email.value.trim() || !marks.value.trim()) {
+        alert(" Please fill all the fields before submitting!");
+        document.getElementById("report").style.display = "none";
+        return;
+    }
+
+    // Email validation
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+    if (!emailPattern.test(email.value.trim())) {
+        email.classList.add("error");
+        emailError.style.display = "block";
+        valid = false;
+    }
+
+    // Marks validation
+    const markValue = parseInt(marks.value);
+    if (isNaN(markValue) || markValue < 0 || markValue > 100) {
+        marks.classList.add("error");
+        marksError.style.display = "block";
+        valid = false;
+    }
+
+    // Stop if invalid
+    if (!valid) {
+        document.getElementById("report").style.display = "none";
+        return;
+    }
+
+    // Grade calculation
+    let grade = "";
+    let status = "";
+
+    if (markValue >= 85) {
+        grade = "A+";
+        status = "Excellent! Keep it up ";
+    } else if (markValue >= 70) {
+        grade = "A";
+        status = "Great work ";
+    } else if (markValue >= 60) {
+        grade = "B";
+        status = "Good effort ";
+    } else if (markValue >= 50) {
+        grade = "C";
+        status = "Passed! But can improve ";
+    } else {
+        grade = "F";
+        status = "Failed  Better luck next time!";
+    }
+
+    // Show report
+    document.getElementById("rName").textContent = name.value.trim();
+    document.getElementById("rAge").textContent = age.value;
+    document.getElementById("rEmail").textContent = email.value.trim();
+    document.getElementById("rMarks").textContent = markValue;
+    document.getElementById("rGrade").textContent = grade;
+    document.getElementById("rStatus").textContent = status;
+
+    document.getElementById("report").style.display = "block";
+}
+</script>
+
+</body>
+</html>
